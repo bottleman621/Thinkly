@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>app.thinkly.desktop</string>
+    <key>CFBundleDisplayName</key>
+    <string>Thinkly</string>
+    <key>CFBundleName</key>
+    <string>Thinkly</string>
+    <key>CFBundleExecutable</key>
+    <string>Thinkly</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.4</string>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>127.0.0.1</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <true/>
+            </dict>
+        </dict>
+    </dict>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Thinkly uses the microphone when you choose to practice speaking out loud.</string>
+    <key>NSSpeechRecognitionUsageDescription</key>
+    <string>Thinkly transcribes speech in the session you start. It uses on-device recognition where supported. Otherwise, audio may be sent to Apple.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Thinkly listens to the selected meeting audio to transcribe questions and suggest answers.</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Thinkly reads your selected screen or meeting window to help with visible questions.</string>
+</dict>
+</plist>

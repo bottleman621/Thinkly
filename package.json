@@ -1,0 +1,51 @@
+{
+  "name": "thinkly",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env server/index.mjs --dev",
+    "build": "tsc --noEmit && vite build",
+    "start": "node --env-file-if-exists=.env server/index.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "predev": "node server/build-reader.mjs",
+    "prebuild": "node server/build-reader.mjs",
+    "test:capture": "node tests/capture-smoke.mjs",
+    "test:live": "node tests/live-check.mjs",
+    "test:voice:live": "node tests/voice-live.mjs",
+    "test:call": "node tests/interview-call.mjs",
+    "test:call:live": "node tests/interview-call.mjs --live",
+    "test:zoom:preview": "node tests/zoom-preview.mjs",
+    "test:mac:speech": "log=$(mktemp) && open -gnW --stdout \"$log\" --stderr \"$log\" ./Thinkly.app --args --test-speech; cat \"$log\"; grep -q '^PASS' \"$log\"",
+    "format": "prettier --write src server/*.mjs tests",
+    "build:mac": "npm run build && bash mac/build.sh",
+    "test:mac": "./Thinkly.app/Contents/MacOS/Thinkly --smoke-test",
+    "test:mac:live": "./Thinkly.app/Contents/MacOS/Thinkly --test-interview",
+    "test:visual": "node tests/visual.mjs",
+    "test:windows": "node tests/side-window-smoke.mjs",
+    "test:mac:call": "./Thinkly.app/Contents/MacOS/Thinkly --test-call",
+    "test:call:hard": "npm run build && node tests/hard-call.mjs",
+    "test:mac:window": "node tests/practice-call.mjs --test",
+    "practice": "node tests/practice-call.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.6",
+    "lucide-react": "^0.577.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.2",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "6.0.3",
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,370 @@
+/* Keep the native dialog and its backdrop separate so the wallpaper can show through. */
+dialog {
+  --ink: #f7f9ff;
+  --sub: #bec9d8;
+  --line: rgb(255 255 255 / 11%);
+  --soft: rgb(255 255 255 / 8%);
+  --tint: rgb(38 124 255 / 18%);
+  --accent: #267cff;
+  --highlight: #a6caff;
+  --gutter: 22px;
+  color-scheme: dark;
+  color: var(--ink);
+  width: min(490px, 94vw);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 12px 76px;
+  scrollbar-color: #ffffff42 transparent;
+  scrollbar-width: thin;
+  background: linear-gradient(160deg, #ffffff0a, transparent 46%), rgba(12, 17, 24, 0.85);
+  -webkit-backdrop-filter: blur(36px) saturate(125%);
+  backdrop-filter: blur(36px) saturate(125%);
+  border: 1px solid rgb(255 255 255 / 17%);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 #ffffff0e,
+    0 24px 70px #0007,
+    0 4px 14px #0003;
+  font-size: 13px;
+  letter-spacing: -0.012em;
+}
+dialog.wide {
+  width: min(610px, 94vw);
+}
+dialog::backdrop {
+  background: rgb(3 8 15 / 38%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+dialog .modalBody,
+dialog .modalBody:has(.setup) {
+  padding: 18px var(--gutter);
+}
+dialog .modalBody header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+dialog .modalBody h2 {
+  color: white;
+  font-size: 19px;
+  font-weight: 620;
+  line-height: 1.3;
+  letter-spacing: -0.032em;
+}
+dialog .modalBody p,
+dialog .modalBody small {
+  color: var(--sub);
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+dialog .modalBody p {
+  margin: 10px 0;
+  font-size: 13px;
+}
+dialog .modalBody small {
+  font-size: 12px;
+}
+dialog .modalBody label {
+  font-size: 12.5px;
+  color: #e2e9f4;
+  font-weight: 560;
+}
+dialog .modalBody :is(input:not([hidden]), textarea, select) {
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 7%);
+  box-shadow: inset 0 1px 2px #0001;
+  color: var(--ink);
+  caret-color: white;
+  font-size: 13.5px;
+  font-weight: 430;
+  line-height: 1.45;
+}
+dialog .modalBody :is(input, textarea)::placeholder {
+  color: #aeb8c7;
+  opacity: 1;
+}
+dialog .modalBody select {
+  max-width: 62%;
+  padding: 6px 9px;
+}
+dialog .modalBody option {
+  color: white;
+  background: #1b2532;
+}
+dialog .modalBody :is(input, textarea, select):focus {
+  border-color: #78adff;
+  box-shadow: 0 0 0 3px #267cff35;
+  outline: none;
+}
+dialog button:focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+dialog .modalBody button {
+  color: var(--ink);
+}
+dialog .modalBody :is(.icon, .search button) {
+  flex: none;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--sub);
+}
+dialog .modalBody :is(.icon, .textbutton, .choices button, .savedLine, .search button):hover {
+  color: white;
+  background: var(--soft);
+}
+dialog .modalBody .textbutton,
+dialog .modalBody .tick {
+  color: var(--highlight);
+}
+dialog .modalBody .actions {
+  gap: 9px;
+  margin-top: 16px;
+}
+dialog .modalBody :is(.primary, .secondary, .danger) {
+  height: 37px;
+  padding: 0 14px;
+  font-size: 13px;
+  gap: 7px;
+  font-weight: 570;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+  box-shadow:
+    inset 0 1px 0 #ffffff0a,
+    0 2px 6px #0001;
+}
+dialog .modalBody :is(.primary, .secondary) svg[width] {
+  width: 16px;
+  height: 16px;
+}
+dialog .modalBody .primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: #ffffff24;
+  box-shadow:
+    inset 0 1px 0 #ffffff22,
+    0 3px 11px #044dab40;
+}
+dialog .modalBody .primary:hover:not(:disabled) {
+  background: #3687ff;
+}
+dialog .modalBody .secondary:hover {
+  background: #ffffff24;
+}
+dialog .modalBody .danger,
+dialog .modalBody button[title='Delete session']:hover {
+  background: #ff526222;
+  color: #ffb2bb;
+  border-color: #ff899130;
+}
+dialog .modalBody .danger:hover {
+  background: #ff526238;
+}
+dialog .modalBody :is(.setting, .switch) {
+  min-height: 36px;
+  gap: 12px;
+  color: #e6ecf5;
+  font-size: 13px;
+  font-weight: 490;
+  line-height: 1.4;
+}
+dialog .modalBody .switch i {
+  background: #ffffff38;
+  box-shadow: inset 0 0 0 1px #ffffff0e;
+}
+dialog .modalBody .switch[aria-checked='true'] i {
+  background: var(--accent);
+}
+dialog .modalBody .setting kbd {
+  flex: none;
+  color: #eaf0fc;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 520;
+  line-height: 1.4;
+  border: 1px solid var(--line);
+  background: #ffffff12;
+  box-shadow:
+    0 1px 2px #0002,
+    inset 0 -1px 0 #ffffff12;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+dialog .modalBody .setting:has(kbd) {
+  min-height: 44px;
+  border-top: 1px solid var(--line);
+}
+dialog .modalBody .fine {
+  background: #04091238;
+  padding: 9px 11px;
+  color: var(--sub);
+  font-size: 12px;
+  border-radius: 9px;
+}
+dialog .modalBody .warning {
+  color: #ffe0aa;
+  background: #ffc66918;
+  border: 1px solid #ffc66930;
+}
+
+/* Capture sources and model selection */
+dialog .modalBody .sourceOptions {
+  gap: 6px;
+  margin: 12px 0;
+}
+dialog .modalBody :is(.sourceOptions button, .provider) {
+  padding: 9px 11px;
+  gap: 11px;
+  background: #ffffff09;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+dialog .modalBody :is(.sourceOptions button, .provider) small {
+  margin-top: 2px;
+}
+dialog .modalBody :is(.sourceOptions button, .provider) > svg {
+  color: #d2dded;
+  width: 18px;
+  height: 18px;
+}
+dialog .modalBody .provider + .provider {
+  margin-top: 6px;
+}
+dialog .modalBody :is(.sourceOptions button, .provider):hover:where(:not(:disabled)) {
+  background: #ffffff10;
+  border-color: #ffffff40;
+}
+dialog .modalBody :is(.sourceOptions button[aria-pressed='true'], .provider:has(.tick)),
+dialog .modalBody .search button[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: #66a3ffb5;
+  color: white;
+}
+dialog .modalBody :is(.sourceOptions button[aria-pressed='true'], .provider:has(.tick)) > svg {
+  color: var(--highlight);
+}
+dialog .modalBody .sourceOptions i {
+  flex: none;
+  border-color: #ffffff45;
+}
+dialog .modalBody .sourceOptions button[aria-pressed='true'] i {
+  background: var(--accent);
+  border-color: #6babff;
+}
+dialog .modalBody .setup .actions {
+  position: static;
+  background: transparent;
+  margin-top: 13px;
+  padding: 0;
+}
+
+/* Search, knowledge imports and saved answers */
+dialog .modalBody .search {
+  color: var(--sub);
+}
+dialog .modalBody .search button[aria-pressed='true'] svg {
+  color: var(--highlight);
+  fill: currentColor;
+}
+dialog .modalBody .empty {
+  padding: 32px 10px;
+  color: var(--sub);
+}
+dialog .modalBody .empty svg {
+  fill: none;
+  color: var(--sub);
+}
+dialog .modalBody .historyItem {
+  padding: 10px 0;
+}
+dialog .modalBody .details b {
+  font-size: 14px;
+  font-weight: 600;
+}
+dialog .modalBody .details:hover:not(:disabled),
+dialog .modalBody .savedLine,
+dialog .modalBody small[role='status'] {
+  color: var(--highlight);
+}
+dialog .modalBody small[role='status'] {
+  display: block;
+  margin: 9px 0;
+}
+dialog .modalBody :is(.savedLine, .choices button) {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+dialog .modalBody .choices {
+  margin-top: 6px;
+  scrollbar-width: thin;
+}
+dialog .modalBody .importBar .secondary {
+  flex: none;
+  padding: 0 10px;
+  height: 33px;
+}
+
+@media (max-width: 600px), (max-height: 740px) {
+  dialog {
+    --gutter: 16px;
+    border-radius: 15px;
+    max-height: calc(100dvh - 20px);
+  }
+  dialog .modalBody,
+  dialog .modalBody:has(.setup) {
+    padding-block: 14px;
+  }
+  dialog .modalBody .setup .actions {
+    position: sticky;
+    bottom: -14px;
+    margin: 8px calc(-1 * var(--gutter)) -14px;
+    padding: 10px var(--gutter) max(12px, env(safe-area-inset-bottom));
+    background: rgb(17 24 34 / 94%);
+    border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+  dialog .modalBody .sourceOptions button {
+    padding: 7px 9px;
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  dialog .modalBody .fields {
+    display: block;
+  }
+  dialog .modalBody :is(input:not([hidden]), textarea, select) {
+    font-size: 16px;
+  }
+  dialog .modalBody :is(.primary, .secondary, .danger) {
+    min-height: 40px;
+    padding-inline: 10px;
+  }
+  dialog .modalBody :is(.setting, .switch) {
+    min-height: 42px;
+  }
+  dialog .modalBody .actions,
+  dialog .modalBody .importBar {
+    flex-wrap: wrap;
+  }
+  dialog .modalBody .importBar {
+    gap: 7px;
+  }
+  dialog .modalBody .search {
+    gap: 6px;
+  }
+}
